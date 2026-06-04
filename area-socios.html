@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área de socios — CAIP</title>
+  <link rel="icon" href="../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__logo"><img src="../assets/logo.png" alt="CAIP"></a>
+      <div class="nav__links">
+        <a href="../index.html">Inicio</a><a href="quienes-somos.html">Quiénes somos</a><a href="estructura.html">Estructura</a><a href="actualidad.html">Actualidad</a>
+        <a href="informes.html">Informes</a>
+        <a href="prensa.html">Prensa</a>
+        <a href="eventos.html">Eventos</a><a href="contacto.html">Contacto</a><a href="hazte-socio.html" class="nav__cta">Hazte socio</a>
+      </div>
+      <button class="nav__hamburger" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
+    <div class="nav__mobile">
+      <a href="../index.html">Inicio</a><a href="quienes-somos.html">Quiénes somos</a><a href="estructura.html">Estructura</a><a href="actualidad.html">Actualidad</a>
+        <a href="informes.html">Informes</a>
+        <a href="prensa.html">Prensa</a>
+        <a href="eventos.html">Eventos</a><a href="contacto.html">Contacto</a><a href="hazte-socio.html">Hazte socio</a>
+    </div>
+  </nav>
+
+  <!-- LOGIN -->
+  <section id="seccion-login" style="margin-top:72px; min-height:calc(100vh - 72px); display:flex; align-items:center; background:var(--cream);">
+    <div class="container" style="width:100%">
+      <div class="login-wrap">
+        <div style="margin-bottom:40px;">
+          <img src="../assets/logo.png" alt="CAIP" style="height:48px; margin-bottom:28px;">
+          <div class="section-label"><span>Acceso restringido</span></div>
+          <h2>Área de socios</h2>
+          <p class="login-subtitle" style="margin-top:10px;">Espacio privado para miembros del Consejo Atlántico de Iniciativa Pública.</p>
+        </div>
+        <div id="login-error" class="alert alert--error" style="display:none">Contraseña incorrecta. Contacta con la secretaría si has olvidado tu clave de acceso.</div>
+        <form id="form-login" onsubmit="acceder(event)">
+          <div class="form-field"><label>Contraseña de acceso</label><input type="password" id="pass" required placeholder="Introduce la contraseña"></div>
+          <button type="submit" class="btn btn--navy" style="width:100%; justify-content:center; margin-top:4px;">Acceder</button>
+        </form>
+        <div class="login-divider"></div>
+        <p style="font-size:0.85rem; color:var(--gray-text);">¿Olvidaste la contraseña? <a href="contacto.html" style="color:var(--navy); font-weight:600;">Contacta con la secretaría</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRIVADO -->
+  <div id="contenido-privado" style="display:none">
+    <div class="page-header">
+      <div class="container">
+        <h1>Área de socios</h1>
+        <p class="page-header__desc">Bienvenido al espacio privado del Consejo Atlántico de Iniciativa Pública.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:56px; flex-wrap:wrap; gap:16px;">
+          <div>
+            <div class="section-label"><span>Documentación interna</span></div>
+            <h2>Recursos para socios</h2>
+          </div>
+          <button onclick="cerrarSesion()" class="btn btn--outline-navy" style="font-size:0.78rem; padding:10px 20px;">Cerrar sesión</button>
+        </div>
+        <div class="principios" style="max-width:860px">
+          <div class="principio-item">
+            <div class="principio-num">01</div>
+            <div class="principio-body"><h3>Normativa interna</h3><p>Estatutos sociales, reglamentos y normativa de funcionamiento de la asociación. <a href="#" style="color:var(--navy); font-weight:600; border-bottom:1px solid var(--navy);">Ver documentos</a></p></div>
+          </div>
+          <div class="principio-item">
+            <div class="principio-num">02</div>
+            <div class="principio-body"><h3>Actas y acuerdos</h3><p>Actas de Asamblea General, acuerdos de la Junta Directiva y resoluciones de los órganos de gobierno. <a href="#" style="color:var(--navy); font-weight:600; border-bottom:1px solid var(--navy);">Ver documentos</a></p></div>
+          </div>
+          <div class="principio-item">
+            <div class="principio-num">03</div>
+            <div class="principio-body"><h3>Documentación económica</h3><p>Presupuestos, cuentas anuales e informes de gestión económica de la asociación. <a href="#" style="color:var(--navy); font-weight:600; border-bottom:1px solid var(--navy);">Ver documentos</a></p></div>
+          </div>
+          <div class="principio-item">
+            <div class="principio-num">04</div>
+            <div class="principio-body"><h3>Comunicaciones internas</h3><p>Circulares, convocatorias y comunicados dirigidos a los socios de la asociación. <a href="#" style="color:var(--navy); font-weight:600; border-bottom:1px solid var(--navy);">Ver comunicaciones</a></p></div>
+          </div>
+          <div class="principio-item">
+            <div class="principio-num">05</div>
+            <div class="principio-body"><h3>Informes y estudios</h3><p>Documentos de trabajo, borradores de informes y materiales de investigación en curso. <a href="#" style="color:var(--navy); font-weight:600; border-bottom:1px solid var(--navy);">Ver informes</a></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__top">
+          <div class="footer__brand"><img src="../assets/logo.png" alt="CAIP" onerror="this.style.display='none'"><p>Consejo Atlántico de Iniciativa Pública. Área privada de socios.</p></div>
+          <div class="footer__col"><h4>Organización</h4><a href="quienes-somos.html">Quiénes somos</a><a href="estructura.html">Estructura</a></div>
+          <div class="footer__col"><h4>Actividad</h4><a href="actualidad.html">Noticias</a><a href="eventos.html">Eventos</a></div>
+          <div class="footer__col"><h4>Contacto</h4><a href="mailto:contacto@consejoatlantico.org">contacto@consejoatlantico.org</a></div>
+        </div>
+        <div class="footer__bottom"><span>© 2026 Consejo Atlántico de Iniciativa Pública</span></div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    const PASS = 'caip2026';
+    if (sessionStorage.getItem('caip_ok') === '1') mostrar();
+    function acceder(e) {
+      e.preventDefault();
+      if (document.getElementById('pass').value === PASS) { sessionStorage.setItem('caip_ok','1'); mostrar(); }
+      else document.getElementById('login-error').style.display = 'block';
+    }
+    function mostrar() { document.getElementById('seccion-login').style.display='none'; document.getElementById('contenido-privado').style.display='block'; }
+    function cerrarSesion() { sessionStorage.removeItem('caip_ok'); document.getElementById('seccion-login').style.display='flex'; document.getElementById('contenido-privado').style.display='none'; document.getElementById('pass').value=''; }
+  </script>
+</body>
+</html>

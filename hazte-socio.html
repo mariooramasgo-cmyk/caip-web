@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hazte socio — CAIP</title>
+  <link rel="icon" href="../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__logo"><img src="../assets/logo.png" alt="CAIP"></a>
+      <div class="nav__links">
+        <a href="../index.html">Inicio</a><a href="quienes-somos.html">Quiénes somos</a><a href="estructura.html">Estructura</a><a href="actualidad.html">Actualidad</a>
+        <a href="informes.html">Informes</a>
+        <a href="prensa.html">Prensa</a>
+        <a href="eventos.html">Eventos</a><a href="contacto.html">Contacto</a><a href="hazte-socio.html" class="nav__cta active">Hazte socio</a>
+      </div>
+      <button class="nav__hamburger" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
+    <div class="nav__mobile">
+      <a href="../index.html">Inicio</a><a href="quienes-somos.html">Quiénes somos</a><a href="estructura.html">Estructura</a><a href="actualidad.html">Actualidad</a>
+        <a href="informes.html">Informes</a>
+        <a href="prensa.html">Prensa</a>
+        <a href="eventos.html">Eventos</a><a href="contacto.html">Contacto</a><a href="hazte-socio.html">Hazte socio</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="../index.html">Inicio</a><span class="sep"> › </span><span>Hazte socio</span></div>
+      <h1>Únete al CAIP</h1>
+      <p class="page-header__desc">El CAIP ofrece distintas modalidades de vinculación para personas y entidades comprometidas con el interés público.</p>
+    </div>
+  </div>
+
+  <!-- MODALIDADES -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="reveal" style="margin-bottom:48px;">
+        <div class="section-label"><span>Modalidades</span></div>
+        <h2>Elige tu modalidad de participación</h2>
+      </div>
+      <div class="principios" style="max-width:860px">
+        <div class="principio-item reveal">
+          <div class="principio-num">01</div>
+          <div class="principio-body">
+            <h3>Socio de pleno derecho</h3>
+            <p>Para personas físicas comprometidas con los fines del CAIP que deseen participar plenamente en su gobierno y actividad. Derecho de voto ponderado, acceso a todos los órganos y a la Asamblea General. Requiere aval de socios existentes y aprobación por procedimiento reforzado.</p>
+          </div>
+        </div>
+        <div class="principio-item reveal reveal-delay-1">
+          <div class="principio-num">02</div>
+          <div class="principio-body">
+            <h3>Socio de representación</h3>
+            <p>Para entidades públicas, privadas o del tercer sector que deseen vincularse institucionalmente al CAIP y participar en su actividad. Participación en la vida asociativa con derechos adaptados a su naturaleza. Requiere acuerdo de la entidad solicitante y aprobación por la Junta Directiva.</p>
+          </div>
+        </div>
+        <div class="principio-item reveal reveal-delay-2">
+          <div class="principio-num">03</div>
+          <div class="principio-body">
+            <h3>Socio colaborador</h3>
+            <p>Para personas o entidades que apoyan los fines del CAIP sin participar directamente en su gobierno. Participación en actividades, acceso a publicaciones y red de contactos de la asociación. Proceso de admisión ordinario.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULARIO -->
+  <section class="section">
+    <div class="container">
+      <div style="display:grid; grid-template-columns:1fr 1.4fr; gap:80px; align-items:start;" class="contacto__grid">
+        <div class="reveal">
+          <div class="section-label"><span>Solicitud</span></div>
+          <h2>Solicitar adhesión</h2>
+          <p style="margin-top:16px; font-size:1.02rem;">Completa el formulario y nos pondremos en contacto contigo para informarte sobre el proceso de admisión y los próximos pasos.</p>
+          <div style="margin-top:40px;">
+            <div class="dato-contacto">
+              <div class="label">Proceso</div>
+              <div class="valor">Revisión en un plazo máximo de 15 días hábiles</div>
+            </div>
+            <div class="dato-contacto">
+              <div class="label">Contacto</div>
+              <div class="valor">contacto@consejoatlantico.org</div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <div id="form-exito" class="alert alert--success" style="display:none">Tu solicitud ha sido enviada correctamente. Nos pondremos en contacto contigo en breve.</div>
+          <form id="form-socio" onsubmit="enviar(event)">
+            <div class="form-grid">
+              <div class="form-field"><label>Nombre *</label><input type="text" required placeholder="Tu nombre"></div>
+              <div class="form-field"><label>Apellidos *</label><input type="text" required placeholder="Tus apellidos"></div>
+            </div>
+            <div class="form-field"><label>Correo electrónico *</label><input type="email" required placeholder="tu@email.com"></div>
+            <div class="form-field"><label>Teléfono</label><input type="tel" placeholder="+34 600 000 000"></div>
+            <div class="form-field">
+              <label>Modalidad solicitada *</label>
+              <select id="tipo" required onchange="toggleEntidad()">
+                <option value="">Selecciona una modalidad</option>
+                <option>Socio de pleno derecho</option>
+                <option value="rep">Socio de representación (entidad)</option>
+                <option>Socio colaborador</option>
+              </select>
+            </div>
+            <div class="form-field" id="campo-entidad" style="display:none"><label>Nombre de la entidad</label><input type="text" placeholder="Nombre de la organización o institución"></div>
+            <div class="form-field"><label>Motivación *</label><textarea required placeholder="Cuéntanos brevemente tu motivación y tu vinculación con los fines de la asociación..."></textarea></div>
+            <div class="form-field">
+              <div class="form-check">
+                <input type="checkbox" required id="privacidad">
+                <label for="privacidad">He leído y acepto la <a href="#" style="color:var(--navy); text-decoration:underline">política de privacidad</a> y el tratamiento de mis datos para gestionar esta solicitud.</label>
+              </div>
+            </div>
+            <button type="submit" class="btn btn--navy" style="width:100%; justify-content:center; margin-top:8px;">Enviar solicitud</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand"><img src="../assets/logo.png" alt="CAIP" onerror="this.style.display='none'"><p>Consejo Atlántico de Iniciativa Pública. Asociación privada, voluntaria, sin ánimo de lucro.</p></div>
+        <div class="footer__col"><h4>Organización</h4><a href="quienes-somos.html">Quiénes somos</a><a href="estructura.html">Estructura</a><a href="hazte-socio.html">Hazte socio</a></div>
+        <div class="footer__col"><h4>Actividad</h4><a href="actualidad.html">Noticias</a><a href="eventos.html">Eventos</a></div>
+        <div class="footer__col"><h4>Contacto</h4><a href="mailto:contacto@consejoatlantico.org">contacto@consejoatlantico.org</a><a href="contacto.html">Formulario</a></div>
+      </div>
+      <div class="footer__bottom"><span>© 2026 Consejo Atlántico de Iniciativa Pública</span><div class="footer__bottom-links"><a href="#">Aviso legal</a><a href="#">Privacidad</a></div></div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function toggleEntidad() { document.getElementById('campo-entidad').style.display = document.getElementById('tipo').value === 'rep' ? 'block' : 'none'; }
+    function enviar(e) { e.preventDefault(); document.getElementById('form-socio').style.display='none'; document.getElementById('form-exito').style.display='block'; }
+  </script>
+</body>
+</html>

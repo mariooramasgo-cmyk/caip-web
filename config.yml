@@ -1,0 +1,53 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: assets/noticias
+public_folder: /assets/noticias
+
+locale: es
+
+collections:
+  - name: noticias
+    label: Noticias
+    label_singular: Noticia
+    folder: noticias/_posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: noticias/{{slug}}.html
+    fields:
+      - { label: Título, name: title, widget: string }
+      - { label: Fecha, name: date, widget: datetime, format: DD MMM YYYY, date_format: DD MMM YYYY, time_format: false }
+      - { label: Categoría, name: categoria, widget: select, options: [Institución, Publicaciones, Cooperación, Gobernanza, Eventos, Internacional] }
+      - { label: Resumen, name: resumen, widget: text, hint: "Texto corto que aparece en el listado de noticias (máximo 160 caracteres)" }
+      - { label: Imagen destacada, name: imagen, widget: image, required: false }
+      - { label: Contenido, name: body, widget: markdown }
+
+  - name: informes
+    label: Informes y estudios
+    label_singular: Informe
+    folder: noticias/_informes
+    create: true
+    slug: "{{year}}-{{slug}}"
+    fields:
+      - { label: Título, name: title, widget: string }
+      - { label: Fecha, name: date, widget: datetime, format: MMM YYYY, date_format: MMM YYYY, time_format: false }
+      - { label: Tipo, name: tipo, widget: select, options: [Informe, Estudio, Documento de trabajo] }
+      - { label: Área temática, name: area, widget: select, options: [Gobernanza democrática, Proyección atlántica, Innovación pública, Políticas públicas, Desarrollo territorial, Participación y sociedad civil] }
+      - { label: Resumen, name: resumen, widget: text }
+      - { label: Archivo PDF, name: pdf, widget: file, required: false }
+      - { label: Contenido completo, name: body, widget: markdown, required: false }
+
+  - name: prensa
+    label: Notas de prensa
+    label_singular: Nota de prensa
+    folder: noticias/_prensa
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: Título, name: title, widget: string }
+      - { label: Fecha, name: date, widget: datetime, format: DD MMM YYYY, date_format: DD MMM YYYY, time_format: false }
+      - { label: Categoría, name: categoria, widget: string }
+      - { label: Resumen, name: resumen, widget: text }
+      - { label: Archivo PDF de la nota, name: pdf, widget: file, required: false }
+      - { label: Contenido completo, name: body, widget: markdown }

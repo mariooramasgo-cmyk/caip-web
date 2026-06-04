@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informes y proyectos — CAIP</title>
+  <meta name="description" content="Informes, estudios, documentos de trabajo y proyectos del Consejo Atlántico de Iniciativa Pública.">
+  <link rel="icon" href="../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* Filtros por tipo */
+    .filtros { display:flex; gap:0; border:1px solid var(--gray-line); margin-bottom:56px; overflow:hidden; width:fit-content; }
+    .filtro-btn { padding:11px 22px; background:var(--white); border:none; border-right:1px solid var(--gray-line); font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray-text); cursor:pointer; transition:all 0.2s; font-family:var(--font-sans); }
+    .filtro-btn:last-child { border-right:none; }
+    .filtro-btn.active, .filtro-btn:hover { background:var(--navy); color:var(--white); }
+
+    /* Informe destacado */
+    .informe-destacado {
+      display: grid; grid-template-columns: 1fr 2fr; border: 1px solid var(--gray-line);
+      margin-bottom: 48px; border-left: 4px solid var(--navy);
+    }
+    .informe-destacado__meta { background: var(--navy); padding: 40px 32px; display: flex; flex-direction: column; justify-content: space-between; }
+    .informe-destacado__meta .tipo { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .informe-destacado__meta .num { font-size: 4rem; font-weight: 700; color: rgba(255,255,255,0.08); letter-spacing: -0.05em; line-height: 1; }
+    .informe-destacado__meta .fecha { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+    .informe-destacado__body { padding: 40px 40px; }
+    .informe-destacado__body .etiqueta { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; display: block; }
+    .informe-destacado__body h2 { font-size: 1.5rem; margin-bottom: 16px; line-height: 1.25; }
+    .informe-destacado__body p { font-size: 0.95rem; margin-bottom: 28px; }
+    .informe-destacado__body .acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* Lista de informes */
+    .informe-item {
+      display: grid; grid-template-columns: 64px 1fr auto;
+      gap: 28px; padding: 28px 0; border-bottom: 1px solid var(--gray-line); align-items: center;
+    }
+    .informe-item:first-child { border-top: 1px solid var(--gray-line); }
+    .informe-num { font-size: 1.6rem; font-weight: 700; color: var(--gray-line); letter-spacing: -0.04em; line-height: 1; }
+    .informe-info .tipo { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 7px; }
+    .informe-info h3 { font-size: 0.97rem; color: var(--navy); margin-bottom: 6px; line-height: 1.35; }
+    .informe-info .meta { font-size: 0.78rem; color: #bbb; }
+    .informe-dl a { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy); border: 1px solid var(--gray-line); padding: 9px 16px; white-space: nowrap; transition: all 0.2s; display: block; }
+    .informe-dl a:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+    /* Proyectos */
+    .proyecto-item {
+      padding: 36px; border: 1px solid var(--gray-line); border-top: 3px solid var(--gold);
+      transition: box-shadow 0.2s;
+    }
+    .proyecto-item:hover { box-shadow: 0 4px 24px rgba(27,42,82,0.08); }
+    .proyecto-item .estado { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 14px; }
+    .estado--activo { color: #1A6644; }
+    .estado--proceso { color: var(--gold); }
+    .estado--previsto { color: #999; }
+    .proyecto-item h3 { margin-bottom: 10px; font-size: 1rem; }
+    .proyecto-item p { font-size: 0.875rem; margin-bottom: 18px; }
+    .proyecto-area { font-size: 0.7rem; font-weight: 600; color: var(--gray-text); padding: 4px 10px; border: 1px solid var(--gray-line); display: inline-block; }
+    .proyectos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    @media (max-width: 900px) {
+      .informe-destacado { grid-template-columns: 1fr; }
+      .informe-item { grid-template-columns: 1fr auto; }
+      .informe-num { display: none; }
+      .proyectos-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .proyectos-grid { grid-template-columns: 1fr; }
+      .informe-item { grid-template-columns: 1fr; }
+      .informe-dl { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__logo"><img src="../assets/logo.png" alt="CAIP"></a>
+      <div class="nav__links">
+        <a href="../index.html">Inicio</a>
+        <a href="quienes-somos.html">Quiénes somos</a>
+        <a href="estructura.html">Estructura</a>
+        <a href="actualidad.html">Actualidad</a>
+        <a href="informes.html" class="active">Informes</a>
+        <a href="prensa.html">Prensa</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="hazte-socio.html" class="nav__cta">Hazte socio</a>
+      </div>
+      <button class="nav__hamburger" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
+    <div class="nav__mobile">
+      <a href="../index.html">Inicio</a>
+      <a href="quienes-somos.html">Quiénes somos</a>
+      <a href="estructura.html">Estructura</a>
+      <a href="actualidad.html">Actualidad</a>
+      <a href="informes.html">Informes</a>
+      <a href="prensa.html">Prensa</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="hazte-socio.html">Hazte socio</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="../index.html">Inicio</a><span class="sep"> › </span><span>Informes y proyectos</span></div>
+      <h1>Informes y proyectos</h1>
+      <p class="page-header__desc">Estudios, documentos de trabajo, análisis y proyectos del Consejo Atlántico de Iniciativa Pública.</p>
+    </div>
+  </div>
+
+  <!-- INFORMES -->
+  <section class="section">
+    <div class="container">
+
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:40px; flex-wrap:wrap; gap:20px;" class="reveal">
+        <div>
+          <div class="section-label"><span>Publicaciones</span></div>
+          <h2>Informes y estudios</h2>
+        </div>
+        <div class="filtros">
+          <button class="filtro-btn active" onclick="filtrar(this,'todos')">Todos</button>
+          <button class="filtro-btn" onclick="filtrar(this,'informe')">Informes</button>
+          <button class="filtro-btn" onclick="filtrar(this,'estudio')">Estudios</button>
+          <button class="filtro-btn" onclick="filtrar(this,'documento')">Doc. de trabajo</button>
+        </div>
+      </div>
+
+      <!-- Informe destacado -->
+      <div class="informe-destacado reveal" data-tipo="informe">
+        <div class="informe-destacado__meta">
+          <div>
+            <div class="tipo">Informe</div>
+            <div class="num">01</div>
+          </div>
+          <div class="fecha">Mayo 2026</div>
+        </div>
+        <div class="informe-destacado__body">
+          <span class="etiqueta">Publicación destacada</span>
+          <h2>Gobernanza democrática en Canarias: diagnóstico y propuestas</h2>
+          <p>Primer informe institucional del CAIP. Analiza el estado de la participación ciudadana, la transparencia institucional y la calidad democrática en el archipiélago canario, con propuestas concretas de mejora.</p>
+          <div class="acciones">
+            <a href="#" class="btn btn--navy">Descargar informe</a>
+            <a href="#" class="btn btn--outline-navy">Resumen ejecutivo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista -->
+      <div id="lista-informes">
+        <div class="informe-item reveal" data-tipo="estudio">
+          <div class="informe-num">02</div>
+          <div class="informe-info">
+            <div class="tipo">Estudio</div>
+            <h3>Canarias en el espacio atlántico: oportunidades de cooperación con África Occidental</h3>
+            <div class="meta">Abril 2026 · Proyección atlántica e internacional</div>
+          </div>
+          <div class="informe-dl"><a href="#">Descargar</a></div>
+        </div>
+        <div class="informe-item reveal reveal-delay-1" data-tipo="documento">
+          <div class="informe-num">03</div>
+          <div class="informe-info">
+            <div class="tipo">Documento de trabajo</div>
+            <h3>Innovación pública en el sector local: modelos de referencia para municipios canarios</h3>
+            <div class="meta">Marzo 2026 · Innovación pública</div>
+          </div>
+          <div class="informe-dl"><a href="#">Descargar</a></div>
+        </div>
+        <div class="informe-item reveal reveal-delay-2" data-tipo="informe">
+          <div class="informe-num">04</div>
+          <div class="informe-info">
+            <div class="tipo">Informe</div>
+            <h3>Participación ciudadana digital: análisis de experiencias en administraciones autonómicas españolas</h3>
+            <div class="meta">Febrero 2026 · Gobernanza democrática</div>
+          </div>
+          <div class="informe-dl"><a href="#">Descargar</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="reveal" style="margin-bottom:48px;">
+        <div class="section-label"><span>Actividad</span></div>
+        <h2>Proyectos</h2>
+        <p style="margin-top:14px; max-width:560px;">Iniciativas en curso, en fase de desarrollo o en planificación por parte del CAIP.</p>
+      </div>
+      <div class="proyectos-grid">
+        <div class="proyecto-item reveal reveal-delay-1">
+          <div class="estado estado--activo">En curso</div>
+          <h3>Observatorio Atlántico de Políticas Públicas</h3>
+          <p>Seguimiento y análisis comparado de políticas públicas en el espacio atlántico iberoamericano y europeo.</p>
+          <span class="proyecto-area">Políticas públicas</span>
+        </div>
+        <div class="proyecto-item reveal reveal-delay-2">
+          <div class="estado estado--proceso">En desarrollo</div>
+          <h3>Red de Municipios Innovadores de Canarias</h3>
+          <p>Plataforma de intercambio de experiencias y buenas prácticas en innovación pública a nivel local.</p>
+          <span class="proyecto-area">Innovación pública</span>
+        </div>
+        <div class="proyecto-item reveal reveal-delay-3">
+          <div class="estado estado--proceso">En desarrollo</div>
+          <h3>Canarias-África: Agenda de Cooperación 2026–2030</h3>
+          <p>Propuesta de marco estratégico para reforzar las relaciones de cooperación entre Canarias y el continente africano.</p>
+          <span class="proyecto-area">Proyección atlántica</span>
+        </div>
+        <div class="proyecto-item reveal reveal-delay-1">
+          <div class="estado estado--previsto">Previsto</div>
+          <h3>Foro Atlántico de Gobernanza Democrática</h3>
+          <p>Encuentro anual de actores institucionales, académicos y civiles del espacio atlántico sobre gobernanza y democracia.</p>
+          <span class="proyecto-area">Gobernanza democrática</span>
+        </div>
+        <div class="proyecto-item reveal reveal-delay-2">
+          <div class="estado estado--previsto">Previsto</div>
+          <h3>Programa de Formación en Políticas Públicas</h3>
+          <p>Ciclo formativo orientado a profesionales del sector público, academia y sociedad civil del espacio atlántico.</p>
+          <span class="proyecto-area">Formación</span>
+        </div>
+        <div class="proyecto-item reveal reveal-delay-3">
+          <div class="estado estado--previsto">Previsto</div>
+          <h3>Portal de Datos Públicos Canarios</h3>
+          <p>Herramienta de acceso, visualización y análisis de datos abiertos de las administraciones canarias.</p>
+          <span class="proyecto-area">Innovación pública</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLABORACIÓN -->
+  <section class="section">
+    <div class="container" style="max-width:720px; text-align:center;" class="reveal">
+      <div class="section-label" style="justify-content:center;"><span>Colaboración</span></div>
+      <h2 style="margin-bottom:16px;">¿Quieres colaborar en un proyecto?</h2>
+      <p style="font-size:1.05rem; margin-bottom:36px;">El CAIP está abierto a colaboraciones con investigadores, instituciones académicas, administraciones públicas y entidades del tercer sector para el desarrollo conjunto de informes, estudios y proyectos.</p>
+      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+        <a href="contacto.html" class="btn btn--navy">Proponer una colaboración</a>
+        <a href="hazte-socio.html" class="btn btn--outline-navy">Hazte socio del CAIP</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="../assets/logo.png" alt="CAIP" onerror="this.style.display='none'">
+          <p>Consejo Atlántico de Iniciativa Pública. Asociación privada, voluntaria, sin ánimo de lucro y con vocación de interés general.</p>
+        </div>
+        <div class="footer__col"><h4>Organización</h4><a href="quienes-somos.html">Quiénes somos</a><a href="estructura.html">Estructura</a><a href="hazte-socio.html">Hazte socio</a></div>
+        <div class="footer__col"><h4>Actividad</h4><a href="actualidad.html">Noticias</a><a href="informes.html">Informes</a><a href="eventos.html">Eventos</a><a href="prensa.html">Prensa</a></div>
+        <div class="footer__col"><h4>Contacto</h4><a href="mailto:contacto@consejoatlantico.org">contacto@consejoatlantico.org</a><a href="contacto.html">Formulario</a></div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Consejo Atlántico de Iniciativa Pública</span>
+        <div class="footer__bottom-links"><a href="#">Aviso legal</a><a href="#">Privacidad</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function filtrar(btn, cat) {
+      document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[data-tipo]').forEach(el => {
+        el.style.display = (cat === 'todos' || el.dataset.tipo === cat) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

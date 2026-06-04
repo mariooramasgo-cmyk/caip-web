@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAIP — Consejo Atlántico de Iniciativa Pública</title>
+  <meta name="description" content="El Consejo Atlántico de Iniciativa Pública es un espacio de análisis, debate y propuesta orientado a la mejora de la vida pública, la innovación democrática y el desarrollo del espacio atlántico.">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Ticker horizontal */
+    .ticker-wrap { overflow: hidden; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); padding: 14px 0; background: var(--navy-mid); }
+    .ticker { display: flex; gap: 0; white-space: nowrap; animation: ticker 28s linear infinite; }
+    .ticker__item { display: inline-flex; align-items: center; gap: 28px; padding: 0 28px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
+    .ticker__item::after { content: '·'; color: var(--gold); font-size: 1rem; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Sección destacada con imagen de fondo alternada */
+    .highlight {
+      display: grid; grid-template-columns: 1fr 1fr; min-height: 520px;
+    }
+    .highlight__text { padding: 72px 64px; display: flex; flex-direction: column; justify-content: center; }
+    .highlight__visual { background: var(--navy); position: relative; overflow: hidden; }
+    .highlight__visual::before {
+      content: 'CAIP'; position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12rem; font-weight: 700; color: rgba(255,255,255,0.04);
+      letter-spacing: -0.05em;
+    }
+    .highlight__visual--map::before { content: ''; background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%); }
+    .highlight__stat { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--gray-line); display: flex; gap: 48px; }
+    .highlight__stat-item .val { font-size: 2rem; font-weight: 700; color: var(--navy); letter-spacing: -0.03em; }
+    .highlight__stat-item .lbl { font-size: 0.78rem; color: var(--gray-text); margin-top: 4px; }
+
+    /* Noticias mejoradas */
+    .news-alt { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; border: 1px solid var(--gray-line); }
+    .news-alt-item { padding: 32px; border-right: 1px solid var(--gray-line); transition: background 0.2s ease; }
+    .news-alt-item:last-child { border-right: none; }
+    .news-alt-item:hover { background: var(--cream); }
+    .news-alt-item .tag { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 14px; }
+    .news-alt-item h3 { font-size: 1rem; line-height: 1.4; margin-bottom: 12px; color: var(--navy); }
+    .news-alt-item p { font-size: 0.875rem; margin-bottom: 20px; }
+    .news-alt-item .meta { font-size: 0.75rem; color: #bbb; padding-top: 16px; border-top: 1px solid var(--gray-line); }
+    .news-alt-item .leer { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); display: inline-block; margin-top: 14px; border-bottom: 1px solid var(--navy); transition: color 0.2s, border-color 0.2s; }
+    .news-alt-item:hover .leer { color: var(--gold); border-color: var(--gold); }
+
+    /* Línea divisora decorativa */
+    .divider-line { height: 1px; background: var(--gray-line); }
+
+    @media (max-width: 768px) {
+      .highlight { grid-template-columns: 1fr; }
+      .highlight__visual { min-height: 220px; }
+      .highlight__text { padding: 48px 24px; }
+      .news-alt { grid-template-columns: 1fr; }
+      .news-alt-item { border-right: none; border-bottom: 1px solid var(--gray-line); }
+      .news-alt-item:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="nav__logo">
+        <img src="assets/logo.png" alt="CAIP — Consejo Atlántico de Iniciativa Pública">
+      </a>
+      <div class="nav__links">
+        <a href="index.html" class="active">Inicio</a>
+        <a href="pages/quienes-somos.html">Quiénes somos</a>
+        <a href="pages/estructura.html">Estructura</a>
+        <a href="pages/actualidad.html">Actualidad</a>
+        <a href="pages/informes.html">Informes</a>
+        <a href="pages/prensa.html">Prensa</a>
+        <a href="pages/eventos.html">Eventos</a>
+        <a href="pages/contacto.html">Contacto</a>
+        <a href="pages/hazte-socio.html" class="nav__cta">Hazte socio</a>
+      </div>
+      <button class="nav__hamburger" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
+    <div class="nav__mobile">
+      <a href="index.html">Inicio</a>
+      <a href="pages/quienes-somos.html">Quiénes somos</a>
+      <a href="pages/estructura.html">Estructura</a>
+      <a href="pages/actualidad.html">Actualidad</a>
+      <a href="pages/informes.html">Informes</a>
+      <a href="pages/prensa.html">Prensa</a>
+      <a href="pages/eventos.html">Eventos</a>
+      <a href="pages/contacto.html">Contacto</a>
+      <a href="pages/hazte-socio.html">Hazte socio</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__bg"></div>
+    <div class="container" style="width:100%">
+      <div class="hero__content">
+        <div class="hero__label">
+          <span>Think tank · Espacio atlántico · Interés público</span>
+        </div>
+        <h1>Iniciativa pública<br>para un mundo mejor</h1>
+        <p class="hero__desc">Somos un espacio de análisis, debate y propuesta orientado a la mejora de la gobernanza democrática, la innovación pública y el desarrollo del espacio atlántico, canario, español, europeo e iberoamericano.</p>
+        <div class="hero__actions">
+          <a href="pages/quienes-somos.html" class="btn btn--primary">Conocer el CAIP</a>
+          <a href="pages/actualidad.html" class="btn btn--outline-white">Actualidad</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__scroll">Desplazar</div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span class="ticker__item">Gobernanza democrática</span>
+      <span class="ticker__item">Innovación pública</span>
+      <span class="ticker__item">Espacio atlántico</span>
+      <span class="ticker__item">Políticas públicas</span>
+      <span class="ticker__item">Cooperación institucional</span>
+      <span class="ticker__item">Desarrollo territorial</span>
+      <span class="ticker__item">Participación ciudadana</span>
+      <span class="ticker__item">Canarias · Europa · África · Iberoamérica</span>
+      <span class="ticker__item">Gobernanza democrática</span>
+      <span class="ticker__item">Innovación pública</span>
+      <span class="ticker__item">Espacio atlántico</span>
+      <span class="ticker__item">Políticas públicas</span>
+      <span class="ticker__item">Cooperación institucional</span>
+      <span class="ticker__item">Desarrollo territorial</span>
+      <span class="ticker__item">Participación ciudadana</span>
+      <span class="ticker__item">Canarias · Europa · África · Iberoamérica</span>
+    </div>
+  </div>
+
+  <!-- INTRO MISIÓN -->
+  <section class="section">
+    <div class="container">
+      <div class="intro__grid">
+        <div class="intro__left reveal">
+          <div class="section-label"><span>La organización</span></div>
+          <h2>Un espacio para la iniciativa pública</h2>
+          <p>El Consejo Atlántico de Iniciativa Pública nace con la vocación de generar conocimiento, articular espacios de diálogo y formular propuestas orientadas a mejorar la calidad de la acción pública y la gobernanza democrática.</p>
+          <p>Canarias, como territorio atlántico, insular y europeo, ocupa un lugar central en nuestra mirada estratégica, desde la que tendemos puentes hacia España, Europa, África e Iberoamérica.</p>
+          <a href="pages/quienes-somos.html" class="btn btn--text" style="margin-top:28px">Saber más sobre el CAIP</a>
+        </div>
+        <div class="intro__right">
+          <div class="intro__item reveal reveal-delay-1">
+            <div class="intro__num">01</div>
+            <h3>Análisis e investigación</h3>
+            <p>Estudios, informes y diagnósticos sobre políticas públicas, gobernanza y desarrollo territorial basados en evidencia.</p>
+          </div>
+          <div class="intro__item reveal reveal-delay-2">
+            <div class="intro__num">02</div>
+            <h3>Cooperación institucional</h3>
+            <p>Colaboración con administraciones, universidades, entidades sociales y organismos internacionales del espacio atlántico.</p>
+          </div>
+          <div class="intro__item reveal reveal-delay-3">
+            <div class="intro__num">03</div>
+            <h3>Debate y propuesta</h3>
+            <p>Foros, jornadas y espacios de reflexión para la generación de propuestas de mejora pública con rigor técnico.</p>
+          </div>
+          <div class="intro__item reveal reveal-delay-4">
+            <div class="intro__num">04</div>
+            <h3>Formación y divulgación</h3>
+            <p>Programas formativos, publicaciones y actividades orientadas a la sensibilización y la participación ciudadana.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHT — Canarias atlántica -->
+  <div class="highlight reveal">
+    <div class="highlight__text">
+      <div class="section-label"><span>Identidad estratégica</span></div>
+      <h2>Canarias en el centro del Atlántico</h2>
+      <p style="margin-top:16px; font-size:1.05rem;">Canarias es un territorio único: europeo, atlántico, insular y ultraperiférico. El CAIP trabaja para reforzar su proyección estratégica y articular conexiones con Europa, África e Iberoamérica.</p>
+      <div class="highlight__stat">
+        <div class="highlight__stat-item">
+          <div class="val">3</div>
+          <div class="lbl">Continentes en nuestro ámbito de actuación</div>
+        </div>
+        <div class="highlight__stat-item">
+          <div class="val">+20</div>
+          <div class="lbl">Países del espacio atlántico iberoamericano</div>
+        </div>
+      </div>
+    </div>
+    <div class="highlight__visual" style="background: linear-gradient(135deg, var(--navy-dark) 0%, #1a3a6e 100%); display:flex; align-items:center; justify-content:center;">
+      <div style="text-align:center; color:rgba(255,255,255,0.12);">
+        <div style="font-size:9rem; font-weight:700; letter-spacing:-0.05em; line-height:1">ATL</div>
+        <div style="font-size:1rem; letter-spacing:0.3em; font-weight:600; margin-top:8px;">ÁNTICO</div>
+      </div>
+      <div style="position:absolute; bottom:32px; left:32px; right:32px;">
+        <div style="height:1px; background:rgba(184,145,58,0.4);"></div>
+        <div style="display:flex; justify-content:space-between; margin-top:12px; font-size:0.65rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.3);">
+          <span>España</span><span>Europa</span><span>África</span><span>Iberoamérica</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÁREAS TEMÁTICAS -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="areas__header reveal">
+        <div>
+          <div class="section-label"><span>Líneas de trabajo</span></div>
+          <h2>Áreas de actuación</h2>
+        </div>
+        <p>El CAIP articula su actividad en torno a grandes ejes temáticos que orientan sus proyectos, publicaciones y actividades.</p>
+      </div>
+      <div class="areas__grid">
+        <div class="area-item reveal reveal-delay-1">
+          <div class="area-num">01</div>
+          <h3>Gobernanza democrática</h3>
+          <p>Calidad institucional, participación ciudadana, transparencia y rendición de cuentas en la vida pública.</p>
+        </div>
+        <div class="area-item reveal reveal-delay-2">
+          <div class="area-num">02</div>
+          <h3>Proyección atlántica</h3>
+          <p>Relaciones con Europa, África e Iberoamérica. Canarias como nodo estratégico del espacio atlántico global.</p>
+        </div>
+        <div class="area-item reveal reveal-delay-3">
+          <div class="area-num">03</div>
+          <h3>Innovación pública</h3>
+          <p>Modernización administrativa, digitalización, gobierno abierto y nuevos modelos de gestión de lo público.</p>
+        </div>
+        <div class="area-item reveal reveal-delay-1">
+          <div class="area-num">04</div>
+          <h3>Políticas públicas</h3>
+          <p>Análisis, evaluación y propuesta en ámbitos como educación, economía, cohesión social y planificación territorial.</p>
+        </div>
+        <div class="area-item reveal reveal-delay-2">
+          <div class="area-num">05</div>
+          <h3>Desarrollo territorial</h3>
+          <p>Planificación estratégica, cohesión territorial, desarrollo local y equilibrio entre islas y regiones.</p>
+        </div>
+        <div class="area-item reveal reveal-delay-3">
+          <div class="area-num">06</div>
+          <h3>Participación y sociedad civil</h3>
+          <p>Fortalecimiento del tejido asociativo, voluntariado, inclusión y cohesión social en el espacio atlántico.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÚLTIMAS NOTICIAS -->
+  <section class="section">
+    <div class="container">
+      <div class="news__header reveal">
+        <div>
+          <div class="section-label"><span>Actualidad</span></div>
+          <h2>Última actividad</h2>
+        </div>
+        <a href="pages/actualidad.html" class="btn btn--text">Ver todo</a>
+      </div>
+      <div id="noticias-home"></div>
+    </div>
+  </section>
+
+  <!-- BANNER HAZTE SOCIO -->
+  <section class="banner-socio">
+    <div class="container">
+      <div class="banner-socio__inner reveal">
+        <div>
+          <div class="section-label"><span>Membresía</span></div>
+          <h2>Únete al CAIP</h2>
+          <p style="margin-top:16px; font-size:1.05rem;">El Consejo Atlántico de Iniciativa Pública cuenta con distintas modalidades de vinculación para personas, instituciones y entidades comprometidas con el interés público.</p>
+          <a href="pages/hazte-socio.html" class="btn btn--navy" style="margin-top:32px">Solicitar adhesión</a>
+        </div>
+        <div class="banner-socio__tipos">
+          <a href="pages/hazte-socio.html" class="tipo-row">
+            <div>
+              <div class="tipo-row__name">Socio de pleno derecho</div>
+              <div class="tipo-row__desc">Participación plena en el gobierno de la asociación</div>
+            </div>
+            <span class="tipo-row__arrow">&#8599;</span>
+          </a>
+          <a href="pages/hazte-socio.html" class="tipo-row">
+            <div>
+              <div class="tipo-row__name">Socio de representación</div>
+              <div class="tipo-row__desc">Para entidades públicas, privadas o del tercer sector</div>
+            </div>
+            <span class="tipo-row__arrow">&#8599;</span>
+          </a>
+          <a href="pages/hazte-socio.html" class="tipo-row">
+            <div>
+              <div class="tipo-row__name">Socio colaborador</div>
+              <div class="tipo-row__desc">Apoyo a los fines sin participación en el gobierno</div>
+            </div>
+            <span class="tipo-row__arrow">&#8599;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="assets/logo.png" alt="CAIP" onerror="this.style.display='none'">
+          <p>Asociación privada, voluntaria, sin ánimo de lucro y con vocación de interés general, comprometida con la mejora de la vida pública y la gobernanza democrática en el espacio atlántico.</p>
+          <p style="margin-top:16px; font-size:0.78rem; color:rgba(255,255,255,0.2);">www.consejoatlantico.org</p>
+        </div>
+        <div class="footer__col">
+          <h4>Organización</h4>
+          <a href="pages/quienes-somos.html">Quiénes somos</a>
+          <a href="pages/estructura.html">Estructura</a>
+          <a href="pages/hazte-socio.html">Hazte socio</a>
+          <a href="pages/area-socios.html">Área de socios</a>
+        </div>
+        <div class="footer__col">
+          <h4>Actividad</h4>
+          <a href="pages/actualidad.html">Noticias</a>
+          <a href="pages/actualidad.html">Publicaciones</a>
+          <a href="pages/eventos.html">Eventos</a>
+        </div>
+        <div class="footer__col">
+          <h4>Contacto</h4>
+          <a href="mailto:contacto@consejoatlantico.org">contacto@<br>consejoatlantico.org</a>
+          <a href="pages/contacto.html">Formulario de contacto</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Consejo Atlántico de Iniciativa Pública</span>
+        <div class="footer__bottom-links">
+          <a href="#">Aviso legal</a>
+          <a href="#">Privacidad</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/noticias.js"></script>
+  <script>renderHome('noticias-home', 3);</script>
+</body>
+</html>

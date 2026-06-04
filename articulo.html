@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Noticia — CAIP</title>
+  <meta name="description" id="page-desc" content="">
+  <link rel="icon" href="../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    .articulo { max-width: 760px; margin: 0 auto; }
+    .articulo__meta { margin-bottom: 40px; }
+    .articulo__cat { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+    .articulo__cat::before { content: ''; display: block; width: 20px; height: 1px; background: var(--gold); }
+    .articulo__fecha { font-size: 0.82rem; color: #bbb; margin-top: 20px; }
+    .articulo__imagen { width: 100%; max-height: 440px; object-fit: cover; margin-bottom: 52px; }
+    .articulo__cuerpo { font-size: 1.05rem; line-height: 1.8; color: #333; }
+    .articulo__cuerpo h2 { font-size: 1.5rem; margin: 40px 0 16px; color: var(--navy); }
+    .articulo__cuerpo h3 { font-size: 1.2rem; margin: 32px 0 12px; color: var(--navy); }
+    .articulo__cuerpo p { margin-bottom: 20px; }
+    .articulo__cuerpo ul, .articulo__cuerpo ol { margin: 0 0 20px 24px; }
+    .articulo__cuerpo li { margin-bottom: 8px; }
+    .articulo__cuerpo strong { color: var(--navy); }
+    .articulo__cuerpo a { color: var(--navy); border-bottom: 1px solid var(--gold); }
+    .articulo__cuerpo blockquote { border-left: 3px solid var(--gold); padding: 16px 24px; margin: 28px 0; background: var(--cream); color: var(--navy); font-style: italic; }
+    .nav-articulo { display: flex; justify-content: space-between; align-items: center; padding: 32px 0; border-top: 1px solid var(--gray-line); margin-top: 64px; flex-wrap: wrap; gap: 16px; }
+    .loading { text-align: center; padding: 80px 0; color: var(--gray-text); }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__logo"><img src="../assets/logo.png" alt="CAIP"></a>
+      <div class="nav__links">
+        <a href="../index.html">Inicio</a>
+        <a href="quienes-somos.html" onclick="this.href='../pages/quienes-somos.html'">Quiénes somos</a>
+        <a href="../pages/estructura.html">Estructura</a>
+        <a href="../pages/actualidad.html" class="active">Actualidad</a>
+        <a href="../pages/informes.html">Informes</a>
+        <a href="../pages/prensa.html">Prensa</a>
+        <a href="../pages/eventos.html">Eventos</a>
+        <a href="../pages/contacto.html">Contacto</a>
+        <a href="../pages/hazte-socio.html" class="nav__cta">Hazte socio</a>
+      </div>
+      <button class="nav__hamburger" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
+    <div class="nav__mobile">
+      <a href="../index.html">Inicio</a>
+      <a href="../pages/quienes-somos.html">Quiénes somos</a>
+      <a href="../pages/estructura.html">Estructura</a>
+      <a href="../pages/actualidad.html">Actualidad</a>
+      <a href="../pages/informes.html">Informes</a>
+      <a href="../pages/prensa.html">Prensa</a>
+      <a href="../pages/eventos.html">Eventos</a>
+      <a href="../pages/contacto.html">Contacto</a>
+      <a href="../pages/hazte-socio.html">Hazte socio</a>
+    </div>
+  </nav>
+
+  <div class="page-header" id="article-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">Inicio</a><span class="sep"> › </span>
+        <a href="../pages/actualidad.html">Actualidad</a><span class="sep"> › </span>
+        <span id="breadcrumb-title">Noticia</span>
+      </div>
+      <h1 id="article-title">Cargando...</h1>
+      <p class="page-header__desc" id="article-desc"></p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="articulo" id="articulo-content">
+        <div class="loading">Cargando contenido...</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="../assets/logo.png" alt="CAIP" onerror="this.style.display='none'">
+          <p>Consejo Atlántico de Iniciativa Pública. Asociación privada, voluntaria, sin ánimo de lucro.</p>
+        </div>
+        <div class="footer__col"><h4>Organización</h4><a href="../pages/quienes-somos.html">Quiénes somos</a><a href="../pages/estructura.html">Estructura</a><a href="../pages/hazte-socio.html">Hazte socio</a></div>
+        <div class="footer__col"><h4>Actividad</h4><a href="../pages/actualidad.html">Noticias</a><a href="../pages/informes.html">Informes</a><a href="../pages/eventos.html">Eventos</a></div>
+        <div class="footer__col"><h4>Contacto</h4><a href="mailto:contacto@consejoatlantico.org">contacto@consejoatlantico.org</a></div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Consejo Atlántico de Iniciativa Pública</span>
+        <div class="footer__bottom-links"><a href="#">Aviso legal</a><a href="#">Privacidad</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    // Lee el parámetro ?post= de la URL
+    const params = new URLSearchParams(window.location.search);
+    const postSlug = params.get('post');
+
+    if (!postSlug) {
+      window.location.href = '../pages/actualidad.html';
+    } else {
+      cargarArticulo(postSlug);
+    }
+
+    async function cargarArticulo(slug) {
+      try {
+        const res = await fetch(`_posts/${slug}.md`);
+        if (!res.ok) throw new Error('No encontrado');
+        const md = await res.text();
+        renderArticulo(md, slug);
+      } catch (e) {
+        document.getElementById('articulo-content').innerHTML =
+          '<p style="text-align:center; padding:60px 0; color:var(--gray-text);">No se ha podido cargar esta noticia.</p>';
+      }
+    }
+
+    function parseFrontmatter(text) {
+      const match = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+      if (!match) return { meta: {}, body: text };
+      const meta = {};
+      match[1].split('\n').forEach(line => {
+        const [key, ...val] = line.split(': ');
+        if (key) meta[key.trim()] = val.join(': ').trim().replace(/^["']|["']$/g, '');
+      });
+      return { meta, body: match[2] };
+    }
+
+    function renderArticulo(mdText, slug) {
+      const { meta, body } = parseFrontmatter(mdText);
+
+      document.getElementById('page-title').textContent = `${meta.title || 'Noticia'} — CAIP`;
+      document.getElementById('page-desc').setAttribute('content', meta.resumen || '');
+      document.getElementById('article-title').textContent = meta.title || '';
+      document.getElementById('article-desc').textContent = meta.resumen || '';
+      document.getElementById('breadcrumb-title').textContent = meta.title || 'Noticia';
+
+      const html = `
+        <div class="articulo__meta">
+          <div class="articulo__cat">${meta.categoria || 'Actualidad'}</div>
+          ${meta.imagen ? `<img src="../${meta.imagen}" alt="${meta.title}" class="articulo__imagen">` : ''}
+          <div class="articulo__fecha">${meta.date || ''}</div>
+        </div>
+        <div class="articulo__cuerpo">${marked.parse(body)}</div>
+        <div class="nav-articulo">
+          <a href="../pages/actualidad.html" class="btn btn--outline-navy">Volver a Actualidad</a>
+          <a href="../pages/contacto.html" class="btn--text btn">Contactar con el CAIP</a>
+        </div>
+      `;
+
+      document.getElementById('articulo-content').innerHTML = html;
+    }
+  </script>
+</body>
+</html>

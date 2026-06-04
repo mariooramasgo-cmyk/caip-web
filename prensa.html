@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sala de prensa — CAIP</title>
+  <meta name="description" content="Notas de prensa, recursos para medios y contacto con el gabinete de comunicación del Consejo Atlántico de Iniciativa Pública.">
+  <link rel="icon" href="../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .nota-item {
+      display: grid; grid-template-columns: 120px 1fr auto;
+      gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--gray-line);
+      align-items: start; transition: background 0.15s ease;
+    }
+    .nota-item:first-child { border-top: 1px solid var(--gray-line); }
+    .nota-fecha { font-size: 0.78rem; color: #aaa; padding-top: 4px; }
+    .nota-fecha strong { display: block; font-size: 1.3rem; font-weight: 700; color: var(--navy); letter-spacing: -0.03em; line-height: 1; margin-bottom: 4px; }
+    .nota-body .cat { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .nota-body h3 { font-size: 1rem; color: var(--navy); margin-bottom: 8px; line-height: 1.35; }
+    .nota-body p { font-size: 0.875rem; margin: 0; }
+    .nota-dl { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+    .nota-dl a {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--navy); border: 1px solid var(--gray-line); padding: 8px 14px;
+      white-space: nowrap; transition: all 0.2s;
+    }
+    .nota-dl a:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+    .recurso-item {
+      padding: 32px; border: 1px solid var(--gray-line); border-top: 3px solid var(--navy);
+      transition: box-shadow 0.2s;
+    }
+    .recurso-item:hover { box-shadow: 0 4px 24px rgba(27,42,82,0.08); }
+    .recurso-item .label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+    .recurso-item h3 { margin-bottom: 10px; font-size: 1rem; }
+    .recurso-item p { font-size: 0.875rem; margin-bottom: 20px; }
+    .recursos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    @media (max-width: 768px) {
+      .nota-item { grid-template-columns: 1fr; gap: 12px; }
+      .nota-dl { flex-direction: row; flex-wrap: wrap; }
+      .recursos-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__logo"><img src="../assets/logo.png" alt="CAIP"></a>
+      <div class="nav__links">
+        <a href="../index.html">Inicio</a>
+        <a href="quienes-somos.html">Quiénes somos</a>
+        <a href="estructura.html">Estructura</a>
+        <a href="actualidad.html">Actualidad</a>
+        <a href="informes.html">Informes</a>
+        <a href="prensa.html" class="active">Prensa</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="hazte-socio.html" class="nav__cta">Hazte socio</a>
+      </div>
+      <button class="nav__hamburger" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
+    <div class="nav__mobile">
+      <a href="../index.html">Inicio</a>
+      <a href="quienes-somos.html">Quiénes somos</a>
+      <a href="estructura.html">Estructura</a>
+      <a href="actualidad.html">Actualidad</a>
+      <a href="informes.html">Informes</a>
+      <a href="prensa.html">Prensa</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="hazte-socio.html">Hazte socio</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="../index.html">Inicio</a><span class="sep"> › </span><span>Sala de prensa</span></div>
+      <h1>Sala de prensa</h1>
+      <p class="page-header__desc">Notas de prensa, recursos para medios de comunicación y contacto con el gabinete de comunicación del CAIP.</p>
+    </div>
+  </div>
+
+  <!-- NOTAS DE PRENSA -->
+  <section class="section">
+    <div class="container">
+      <div style="display:grid; grid-template-columns:1fr auto; align-items:end; margin-bottom:48px;" class="reveal">
+        <div>
+          <div class="section-label"><span>Comunicados</span></div>
+          <h2>Notas de prensa</h2>
+        </div>
+      </div>
+
+      <div id="notas-lista">
+        <!-- Ejemplos mientras no hay notas reales -->
+        <div class="nota-item reveal">
+          <div class="nota-fecha">
+            <strong>01</strong>
+            May. 2026
+          </div>
+          <div class="nota-body">
+            <div class="cat">Constitución</div>
+            <h3>El Consejo Atlántico de Iniciativa Pública celebra su Asamblea General constituyente</h3>
+            <p>La asociación formaliza su constitución como entidad de interés general dedicada al análisis de políticas públicas y la gobernanza democrática en el espacio atlántico.</p>
+          </div>
+          <div class="nota-dl">
+            <a href="#">Descargar nota</a>
+          </div>
+        </div>
+        <div class="nota-item reveal reveal-delay-1">
+          <div class="nota-fecha">
+            <strong>15</strong>
+            Abr. 2026
+          </div>
+          <div class="nota-body">
+            <div class="cat">Publicaciones</div>
+            <h3>El CAIP publica su primer informe sobre gobernanza democrática en Canarias</h3>
+            <p>El documento analiza el estado de la participación ciudadana, la transparencia institucional y la calidad democrática en el archipiélago canario.</p>
+          </div>
+          <div class="nota-dl">
+            <a href="#">Descargar nota</a>
+          </div>
+        </div>
+        <div class="nota-item reveal reveal-delay-2">
+          <div class="nota-fecha">
+            <strong>03</strong>
+            Mar. 2026
+          </div>
+          <div class="nota-body">
+            <div class="cat">Cooperación</div>
+            <h3>El CAIP formaliza su adhesión a la red iberoamericana de think tanks</h3>
+            <p>La asociación se incorpora a la red de centros de análisis e iniciativa pública del espacio atlántico iberoamericano.</p>
+          </div>
+          <div class="nota-dl">
+            <a href="#">Descargar nota</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECURSOS PARA MEDIOS -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="reveal" style="margin-bottom:48px;">
+        <div class="section-label"><span>Recursos</span></div>
+        <h2>Recursos para medios</h2>
+        <p style="margin-top:14px; max-width:560px;">Materiales disponibles para periodistas, medios de comunicación y profesionales de la información.</p>
+      </div>
+      <div class="recursos-grid">
+        <div class="recurso-item reveal reveal-delay-1">
+          <div class="label">Identidad corporativa</div>
+          <h3>Kit de prensa</h3>
+          <p>Logotipos en alta resolución, colores corporativos, tipografías y normas de uso de la marca CAIP.</p>
+          <a href="#" class="btn btn--outline-navy" style="font-size:0.78rem; padding:10px 18px;">Descargar kit</a>
+        </div>
+        <div class="recurso-item reveal reveal-delay-2">
+          <div class="label">Presentación</div>
+          <h3>Dossier institucional</h3>
+          <p>Presentación general del CAIP: misión, estructura, áreas de actuación y principales líneas de trabajo.</p>
+          <a href="#" class="btn btn--outline-navy" style="font-size:0.78rem; padding:10px 18px;">Descargar dossier</a>
+        </div>
+        <div class="recurso-item reveal reveal-delay-3">
+          <div class="label">Galería</div>
+          <h3>Imágenes corporativas</h3>
+          <p>Fotografías institucionales, imágenes de eventos y material gráfico de libre uso para medios acreditados.</p>
+          <a href="#" class="btn btn--outline-navy" style="font-size:0.78rem; padding:10px 18px;">Ver galería</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO PRENSA -->
+  <section class="section">
+    <div class="container">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start;" class="contacto__grid">
+        <div class="reveal">
+          <div class="section-label"><span>Gabinete de comunicación</span></div>
+          <h2>Contacto para medios</h2>
+          <p style="margin-top:16px; font-size:1.02rem;">Para solicitar entrevistas, declaraciones, información adicional o acreditaciones para eventos, contacta con el gabinete de comunicación del CAIP.</p>
+          <p style="margin-top:16px;">Atendemos solicitudes de medios en horario de lunes a viernes. Respondemos en un plazo máximo de 24 horas en días laborables.</p>
+          <div style="margin-top:40px;">
+            <div class="dato-contacto">
+              <div class="label">Correo de prensa</div>
+              <div class="valor"><a href="mailto:prensa@consejoatlantico.org" style="color:var(--navy);">prensa@consejoatlantico.org</a></div>
+            </div>
+            <div class="dato-contacto">
+              <div class="label">Correo general</div>
+              <div class="valor"><a href="mailto:contacto@consejoatlantico.org" style="color:var(--navy);">contacto@consejoatlantico.org</a></div>
+            </div>
+            <div class="dato-contacto">
+              <div class="label">Plazo de respuesta</div>
+              <div class="valor">Máximo 24 horas en días hábiles</div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <div id="form-exito" class="alert alert--success" style="display:none">Tu solicitud ha sido recibida. El gabinete de comunicación se pondrá en contacto contigo en breve.</div>
+          <form id="form-prensa" onsubmit="enviar(event)">
+            <div class="form-grid">
+              <div class="form-field"><label>Nombre *</label><input type="text" required placeholder="Tu nombre"></div>
+              <div class="form-field"><label>Apellidos *</label><input type="text" required placeholder="Tus apellidos"></div>
+            </div>
+            <div class="form-field"><label>Correo electrónico *</label><input type="email" required placeholder="tu@redaccion.com"></div>
+            <div class="form-field"><label>Medio de comunicación *</label><input type="text" required placeholder="Nombre del medio o agencia"></div>
+            <div class="form-field">
+              <label>Tipo de solicitud *</label>
+              <select required>
+                <option value="">Selecciona el tipo de solicitud</option>
+                <option>Entrevista</option>
+                <option>Declaración o valoración</option>
+                <option>Información adicional sobre nota de prensa</option>
+                <option>Acreditación para evento</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="form-field"><label>Descripción de la solicitud *</label><textarea required placeholder="Describe brevemente tu solicitud, el tema de interés o el artículo en el que estás trabajando..."></textarea></div>
+            <div class="form-field">
+              <div class="form-check">
+                <input type="checkbox" required id="privacidad">
+                <label for="privacidad">Acepto la <a href="#" style="color:var(--navy); text-decoration:underline">política de privacidad</a> y el tratamiento de mis datos para atender esta solicitud.</label>
+              </div>
+            </div>
+            <button type="submit" class="btn btn--navy" style="width:100%; justify-content:center;">Enviar solicitud</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="../assets/logo.png" alt="CAIP" onerror="this.style.display='none'">
+          <p>Consejo Atlántico de Iniciativa Pública. Asociación privada, voluntaria, sin ánimo de lucro y con vocación de interés general.</p>
+        </div>
+        <div class="footer__col"><h4>Organización</h4><a href="quienes-somos.html">Quiénes somos</a><a href="estructura.html">Estructura</a><a href="hazte-socio.html">Hazte socio</a></div>
+        <div class="footer__col"><h4>Actividad</h4><a href="actualidad.html">Noticias</a><a href="informes.html">Informes</a><a href="eventos.html">Eventos</a><a href="prensa.html">Prensa</a></div>
+        <div class="footer__col"><h4>Contacto</h4><a href="mailto:contacto@consejoatlantico.org">contacto@consejoatlantico.org</a><a href="mailto:prensa@consejoatlantico.org">prensa@consejoatlantico.org</a></div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Consejo Atlántico de Iniciativa Pública</span>
+        <div class="footer__bottom-links"><a href="#">Aviso legal</a><a href="#">Privacidad</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>function enviar(e) { e.preventDefault(); document.getElementById('form-prensa').style.display='none'; document.getElementById('form-exito').style.display='block'; }</script>
+</body>
+</html>
